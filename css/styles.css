@@ -1,0 +1,570 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #3498db;
+}
+
+.tab {
+    padding: 15px 30px;
+    background: rgba(52, 152, 219, 0.1);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #3498db;
+    border-radius: 10px 10px 0 0;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+}
+
+.tab.active {
+    background: #3498db;
+    color: white;
+}
+
+.tab:hover:not(.active) {
+    background: rgba(52, 152, 219, 0.2);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #34495e;
+}
+
+input, select, button {
+    padding: 8px 12px;
+    border: 2px solid #3498db;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #e74c3c;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+}
+
+button {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #2980b9, #3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.grid-editor {
+    border: 3px solid #2c3e50;
+    background: white;
+    border-radius: 10px;
+    cursor: crosshair;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.editor-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.color-palette {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #2c3e50;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option.selected {
+    border-color: #e74c3c;
+    border-width: 3px;
+    transform: scale(1.1);
+}
+
+.canvas-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.canvas-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.canvas-wrapper:hover {
+    transform: scale(1.05);
+}
+
+canvas {
+    border: 3px solid #2c3e50;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.canvas-info {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.pattern-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.pattern-item {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #3498db;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pattern-item:hover {
+    border-color: #e74c3c;
+    transform: scale(1.1);
+}
+
+.pattern-item.selected {
+    border-color: #e74c3c;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+}
+
+.download-section {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+}
+
+#downloadAll {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    font-size: 16px;
+    padding: 12px 25px;
+}
+
+#downloadAll:hover {
+    background: linear-gradient(45deg, #2ecc71, #27ae60);
+}
+
+.instructions {
+    background: rgba(241, 196, 15, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #f1c40f;
+}
+
+.instructions h3 {
+    margin-top: 0;
+    color: #f39c12;
+}
+
+.grid-info {
+    background: rgba(46, 204, 113, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* Media queries para dispositivos móviles */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        border-radius: 10px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    
+    .tabs {
+        flex-direction: column;
+        border-bottom: none;
+    }
+    
+    .tab {
+        border-radius: 5px;
+        margin-bottom: 5px;
+        margin-right: 0;
+    }
+    
+    .controls, .editor-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .control-group {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .editor-container {
+        padding: 10px;
+    }
+    
+    #gridEditor {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 400px;
+        max-height: 400px;
+    }
+    
+    .canvas-wrapper {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    canvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    .pattern-preview {
+        justify-content: space-around;
+    }
+    
+    .pattern-item {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .color-palette {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .download-section {
+        padding: 15px;
+    }
+    
+    #downloadAll {
+        width: 100%;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    .tab {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    input, select, button {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .pattern-item {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .color-option {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+.pattern-selector {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.pattern-selector h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.pattern-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.pattern-card:hover {
+    transform: translateY(-5px);
+}
+
+.pattern-miniature {
+    width: 100%;
+    height: 100px;
+    background: white;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.pattern-miniature canvas {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.pattern-name {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.pattern-card.selected {
+    transform: scale(1.05);
+}
+
+.pattern-card.selected .pattern-miniature {
+    border-color: #e74c3c;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .pattern-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .pattern-miniature {
+        height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pattern-miniature {
+        height: 70px;
+    }
+    
+    .pattern-name {
+        font-size: 12px;
+    }
+}
+
+.select-wrapper {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.select-wrapper select {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.select-wrapper select:hover {
+    border-color: #e74c3c;
+}
+
+.preview-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+/* Estilos para los patrones predefinidos */
+.pattern-selector {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.pattern-selector h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.pattern-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.pattern-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.pattern-miniature {
+    width: 100%;
+    height: 120px;
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.pattern-miniature canvas {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #3498db;
+    border-radius: 5px;
+    background: white;
+}
+
+.pattern-name {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.pattern-card.selected {
+    background: rgba(52, 152, 219, 0.1);
+    border: 2px solid #3498db;
+}
+
+.pattern-card.selected .pattern-miniature canvas {
+    border-color: #e74c3c;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .pattern-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .pattern-miniature {
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pattern-miniature {
+        height: 80px;
+    }
+    
+    .pattern-name {
+        font-size: 12px;
+    }
+}

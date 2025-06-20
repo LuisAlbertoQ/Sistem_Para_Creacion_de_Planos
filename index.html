@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Generador de Planos de Cuadra</title>
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>🏘️ Generador de Planos de Cuadra</h1>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('generator')">🎲
+                    Generador Automático</button>
+                <button class="tab" onclick="switchTab('editor')">✏️ Editor
+                    Manual</button>
+            </div>
+
+            <!-- Generador Automático -->
+            <div id="generator" class="tab-content active">
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="canvasSize">Tamaño del Canvas:</label>
+                        <select id="canvasSize">
+                            <option value="400">400x400</option>
+                            <option value="500" selected>500x500</option>
+                            <option value="600">600x600</option>
+                            <option value="800">800x800</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="lineWidth">Grosor de Líneas:</label>
+                        <input type="range" id="lineWidth" min="1" max="8"
+                            value="3">
+                        <span id="lineWidthValue">3px</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="numPatterns">Número de Patrones:</label>
+                        <input type="number" id="numPatterns" min="1" max="12"
+                            value="6">
+                    </div>
+
+                    <div class="control-group">
+                        <button onclick="generatePatterns()">🎲 Generar
+                            Patrones</button>
+                    </div>
+
+                    <div class="control-group">
+                        <button onclick="generateCustomPattern()">✨ Patrón
+                            Personalizado</button>
+                    </div>
+                </div>
+
+                <div class="pattern-selector">
+                    <h3>Selecciona un patrón predefinido</h3>
+                    <div class="pattern-grid">
+                        <div class="pattern-card"
+                            onclick="selectPredefinedPattern(0)">
+                            <div class="pattern-miniature">
+                                <canvas id="patternMini0"></canvas>
+                            </div>
+                            <div class="pattern-name">2x2 Básico</div>
+                        </div>
+                        <div class="pattern-card"
+                            onclick="selectPredefinedPattern(1)">
+                            <div class="pattern-miniature">
+                                <canvas id="patternMini1"></canvas>
+                            </div>
+                            <div class="pattern-name">3x2 Horizontal</div>
+                        </div>
+                        <div class="pattern-card"
+                            onclick="selectPredefinedPattern(2)">
+                            <div class="pattern-miniature">
+                                <canvas id="patternMini2"></canvas>
+                            </div>
+                            <div class="pattern-name">Forma L</div>
+                        </div>
+                        <div class="pattern-card"
+                            onclick="selectPredefinedPattern(3)">
+                            <div class="pattern-miniature">
+                                <canvas id="patternMini3"></canvas>
+                            </div>
+                            <div class="pattern-name">Irregular</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor Manual -->
+            <div id="editor" class="tab-content">
+                <div class="instructions">
+                    <h3>📝 Instrucciones del Editor</h3>
+                    <p><strong>Haz clic</strong> en las celdas para asignar el
+                        color/lote seleccionado</p>
+                    <p><strong>Arrastra</strong> para pintar múltiples
+                        celdas</p>
+                    <p><strong>Usa diferentes colores</strong> para diferentes
+                        lotes</p>
+                    <p><strong>El color blanco</strong> borra las celdas</p>
+                </div>
+
+                <div class="editor-container">
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label for="gridRows">Filas:</label>
+                            <input type="number" id="gridRows" min="3" max="10"
+                                value="4" onchange="createGrid()">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="gridCols">Columnas:</label>
+                            <input type="number" id="gridCols" min="3" max="10"
+                                value="4" onchange="createGrid()">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="editorLineWidth">Grosor de
+                                Líneas:</label>
+                            <input type="range" id="editorLineWidth" min="1"
+                                max="8" value="3">
+                            <span id="editorLineWidthValue">3px</span>
+                        </div>
+
+                        <div class="color-palette">
+                            <label>Colores:</label>
+                            <div class="color-option selected"
+                                style="background: white; border-color: #e74c3c;"
+                                data-color="0" title="Borrador"></div>
+                            <div class="color-option"
+                                style="background: #3498db;" data-color="1"
+                                title="Lote 1"></div>
+                            <div class="color-option"
+                                style="background: #e74c3c;" data-color="2"
+                                title="Lote 2"></div>
+                            <div class="color-option"
+                                style="background: #2ecc71;" data-color="3"
+                                title="Lote 3"></div>
+                            <div class="color-option"
+                                style="background: #f39c12;" data-color="4"
+                                title="Lote 4"></div>
+                            <div class="color-option"
+                                style="background: #9b59b6;" data-color="5"
+                                title="Lote 5"></div>
+                            <div class="color-option"
+                                style="background: #1abc9c;" data-color="6"
+                                title="Lote 6"></div>
+                            <div class="color-option"
+                                style="background: #e67e22;" data-color="7"
+                                title="Lote 7"></div>
+                            <div class="color-option"
+                                style="background: #34495e;" data-color="8"
+                                title="Lote 8"></div>
+                        </div>
+
+                        <div class="control-group">
+                            <button onclick="clearGrid()">🗑️ Limpiar</button>
+                        </div>
+
+                        <div class="control-group">
+                            <button onclick="generateFromEditor()">🎨 Generar
+                                Plano</button>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="gridEditor" class="grid-editor" width="400"
+                            height="400"></canvas>
+                        <div class="grid-info" id="gridInfo">Lotes creados:
+                            0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-container" id="canvasContainer"></div>
+
+            <div class="download-section">
+                <button id="downloadAll" onclick="downloadAllImages()">
+                    📥 Descargar Todos los Planos
+                </button>
+                <p style="margin-top: 15px; color: #7f8c8d;">
+                    Haz clic en cualquier plano para descargarlo individualmente
+                </p>
+            </div>
+        </div>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
