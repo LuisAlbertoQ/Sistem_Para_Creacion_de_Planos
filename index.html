@@ -2,8 +2,9 @@
 <html lang="es">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport"
-            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+            content="Generador de planos de cuadra con lotes: crea manzanas automáticamente o dibújalas a mano y descárgalas en PNG.">
         <title>Generador de Planos de Cuadra</title>
         <link rel="stylesheet" href="css/styles.css">
     </head>
@@ -11,26 +12,18 @@
         <div class="container">
             <h1>🏘️ Generador de Planos de Cuadra</h1>
 
-            <div class="tabs">
-                <button class="tab active" onclick="switchTab('generator')">🎲
-                    Generador Automático</button>
-                <button class="tab" onclick="switchTab('editor')">✏️ Editor
-                    Manual</button>
+            <div class="tabs" role="tablist" aria-label="Modo de trabajo">
+                <button class="tab active" type="button" role="tab"
+                    aria-selected="true" aria-controls="generator" data-tab="generator"
+                    onclick="switchTab('generator', this)">🎲 Generador Automático</button>
+                <button class="tab" type="button" role="tab"
+                    aria-selected="false" aria-controls="editor" data-tab="editor"
+                    onclick="switchTab('editor', this)">✏️ Editor Manual</button>
             </div>
 
             <!-- Generador Automático -->
-            <div id="generator" class="tab-content active">
+            <div id="generator" class="tab-content active" role="tabpanel">
                 <div class="controls">
-                    <div class="control-group">
-                        <label for="canvasSize">Tamaño del Canvas:</label>
-                        <select id="canvasSize">
-                            <option value="400">400x400</option>
-                            <option value="500" selected>500x500</option>
-                            <option value="600">600x600</option>
-                            <option value="800">800x800</option>
-                        </select>
-                    </div>
-
                     <div class="control-group">
                         <label for="lineWidth">Grosor de Líneas:</label>
                         <input type="range" id="lineWidth" min="1" max="8"
@@ -39,47 +32,58 @@
                     </div>
 
                     <div class="control-group">
-                        <label for="numPatterns">Número de Patrones:</label>
+                        <label for="numPatterns">Planos aleatorios:</label>
                         <input type="number" id="numPatterns" min="1" max="12"
                             value="6">
                     </div>
 
                     <div class="control-group">
-                        <button onclick="generatePatterns()">🎲 Generar
+                        <button type="button" onclick="generatePatterns()">🎲 Generar
                             Patrones</button>
                     </div>
 
                     <div class="control-group">
-                        <button onclick="generateCustomPattern()">✨ Patrón
-                            Personalizado</button>
+                        <button type="button" onclick="generateRandomPlan()">✨ Un
+                            plano aleatorio</button>
                     </div>
+                </div>
+
+                <div class="options-row">
+                    <label class="check">
+                        <input type="checkbox" id="includeSelected" checked>
+                        Incluir el patrón seleccionado en la tanda
+                    </label>
                 </div>
 
                 <div class="pattern-selector">
                     <h3>Selecciona un patrón predefinido</h3>
                     <div class="pattern-grid">
-                        <div class="pattern-card"
+                        <div class="pattern-card" role="button" tabindex="0"
+                            aria-pressed="false" aria-label="Seleccionar patrón 2x2 Básico"
                             onclick="selectPredefinedPattern(0)">
                             <div class="pattern-miniature">
                                 <canvas id="patternMini0"></canvas>
                             </div>
                             <div class="pattern-name">2x2 Básico</div>
                         </div>
-                        <div class="pattern-card"
+                        <div class="pattern-card" role="button" tabindex="0"
+                            aria-pressed="false" aria-label="Seleccionar patrón 3x2 Horizontal"
                             onclick="selectPredefinedPattern(1)">
                             <div class="pattern-miniature">
                                 <canvas id="patternMini1"></canvas>
                             </div>
                             <div class="pattern-name">3x2 Horizontal</div>
                         </div>
-                        <div class="pattern-card"
+                        <div class="pattern-card" role="button" tabindex="0"
+                            aria-pressed="false" aria-label="Seleccionar patrón Lote en L"
                             onclick="selectPredefinedPattern(2)">
                             <div class="pattern-miniature">
                                 <canvas id="patternMini2"></canvas>
                             </div>
-                            <div class="pattern-name">Forma L</div>
+                            <div class="pattern-name">Lote en L</div>
                         </div>
-                        <div class="pattern-card"
+                        <div class="pattern-card" role="button" tabindex="0"
+                            aria-pressed="false" aria-label="Seleccionar patrón Irregular"
                             onclick="selectPredefinedPattern(3)">
                             <div class="pattern-miniature">
                                 <canvas id="patternMini3"></canvas>
@@ -91,16 +95,15 @@
             </div>
 
             <!-- Editor Manual -->
-            <div id="editor" class="tab-content">
+            <div id="editor" class="tab-content" role="tabpanel">
                 <div class="instructions">
                     <h3>📝 Instrucciones del Editor</h3>
-                    <p><strong>Haz clic</strong> en las celdas para asignar el
-                        color/lote seleccionado</p>
-                    <p><strong>Arrastra</strong> para pintar múltiples
-                        celdas</p>
-                    <p><strong>Usa diferentes colores</strong> para diferentes
-                        lotes</p>
-                    <p><strong>El color blanco</strong> borra las celdas</p>
+                    <p><strong>Haz clic o arrastra</strong> para pintar el lote
+                        seleccionado (funciona con mouse y con el dedo).</p>
+                    <p><strong>Usa un color distinto</strong> para cada lote: el
+                        plano dibuja una línea entre lotes de colores diferentes.</p>
+                    <p><strong>El color blanco</strong> borra las celdas.</p>
+                    <p>El dibujo se conserva al cambiar de pestaña o de tamaño.</p>
                 </div>
 
                 <div class="editor-container">
@@ -125,63 +128,126 @@
                             <span id="editorLineWidthValue">3px</span>
                         </div>
 
-                        <div class="color-palette">
+                        <div class="color-palette" role="group" aria-label="Paleta de lotes">
                             <label>Colores:</label>
-                            <div class="color-option selected"
-                                style="background: white; border-color: #e74c3c;"
-                                data-color="0" title="Borrador"></div>
-                            <div class="color-option"
+                            <div class="color-option selected" role="button"
+                                tabindex="0" aria-pressed="true" aria-label="Borrador"
+                                style="background: white;" data-color="0"
+                                title="Borrador"></div>
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 1"
                                 style="background: #3498db;" data-color="1"
                                 title="Lote 1"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 2"
                                 style="background: #e74c3c;" data-color="2"
                                 title="Lote 2"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 3"
                                 style="background: #2ecc71;" data-color="3"
                                 title="Lote 3"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 4"
                                 style="background: #f39c12;" data-color="4"
                                 title="Lote 4"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 5"
                                 style="background: #9b59b6;" data-color="5"
                                 title="Lote 5"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 6"
                                 style="background: #1abc9c;" data-color="6"
                                 title="Lote 6"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 7"
                                 style="background: #e67e22;" data-color="7"
                                 title="Lote 7"></div>
-                            <div class="color-option"
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 8"
                                 style="background: #34495e;" data-color="8"
                                 title="Lote 8"></div>
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 9"
+                                style="background: #7f8c8d;" data-color="9"
+                                title="Lote 9"></div>
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 10"
+                                style="background: #f1c40f;" data-color="10"
+                                title="Lote 10"></div>
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 11"
+                                style="background: #e84393;" data-color="11"
+                                title="Lote 11"></div>
+                            <div class="color-option" role="button" tabindex="0"
+                                aria-pressed="false" aria-label="Lote 12"
+                                style="background: #00b894;" data-color="12"
+                                title="Lote 12"></div>
                         </div>
 
                         <div class="control-group">
-                            <button onclick="clearGrid()">🗑️ Limpiar</button>
+                            <button type="button" onclick="clearGrid()">🗑️
+                                Limpiar</button>
                         </div>
 
                         <div class="control-group">
-                            <button onclick="generateFromEditor()">🎨 Generar
-                                Plano</button>
+                            <button type="button" onclick="generateFromEditor()">🎨
+                                Generar Plano</button>
                         </div>
                     </div>
                     <div class="canvas-wrapper">
                         <canvas id="gridEditor" class="grid-editor" width="400"
                             height="400"></canvas>
-                        <div class="grid-info" id="gridInfo">Lotes creados:
-                            0</div>
+                        <div class="grid-info" id="gridInfo">Lotes creados: 0 ·
+                            Celdas pintadas: 0</div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Opciones comunes de salida -->
+            <section class="output-options" aria-label="Opciones de salida">
+                <div class="control-group">
+                    <label for="canvasSize">Tamaño del plano:</label>
+                    <select id="canvasSize">
+                        <option value="400">400 px</option>
+                        <option value="500" selected>500 px</option>
+                        <option value="600">600 px</option>
+                        <option value="800">800 px</option>
+                        <option value="1000">1000 px</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="exportScale">Resolución PNG:</label>
+                    <select id="exportScale">
+                        <option value="1">1×</option>
+                        <option value="2" selected>2× (recomendado)</option>
+                        <option value="3">3×</option>
+                    </select>
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" id="showLabels">
+                    Numerar lotes en el plano
+                </label>
+            </section>
+
+            <div class="results-header">
+                <h2>Planos generados</h2>
+                <span id="resultsCount">0 planos</span>
             </div>
 
             <div class="canvas-container" id="canvasContainer"></div>
 
             <div class="download-section">
-                <button id="downloadAll" onclick="downloadAllImages()">
-                    📥 Descargar Todos los Planos
-                </button>
-                <p style="margin-top: 15px; color: #7f8c8d;">
-                    Haz clic en cualquier plano para descargarlo individualmente
+                <div class="download-actions">
+                    <button id="downloadAll" type="button"
+                        onclick="downloadAllImages()" disabled>📥 Descargar todos</button>
+                    <button id="clearPlans" type="button" class="button-secondary"
+                        onclick="clearPlans()">🗑️ Limpiar planos</button>
+                </div>
+                <p class="hint">
+                    Haz clic en cualquier plano, o usa su botón, para descargarlo
+                    individualmente.
                 </p>
             </div>
         </div>
